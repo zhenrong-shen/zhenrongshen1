@@ -2,10 +2,31 @@
 from __future__ import annotations
 
 import json
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-DEFAULT_DICT_PATH = Path(__file__).parent / "risk_dictionary.json"
+
+def _default_dict_path() -> Path:
+    """기본 사전 파일 경로를 계산한다.
+
+    PyInstaller로 만든 .exe(onefile) 안에서는 번들된 파일이 실행할 때마다
+    임시 폴더에 풀렸다가 종료 시 삭제되므로, 그 안의 risk_dictionary.json에
+    그대로 저장하면 앱을 껐다 켤 때마다 사용자가 수정한 내용이 사라진다.
+    .exe로 실행 중일 때는 .exe 옆에 별도 복사본을 두고 그걸 읽고 쓰게 해서
+    수정 내용이 계속 남아있게 한다."""
+    bundled_path = Path(__file__).parent / "risk_dictionary.json"
+
+    if getattr(sys, "frozen", False):
+        external_path = Path(sys.executable).parent / "risk_dictionary.json"
+        if not external_path.exists() and bundled_path.exists():
+            external_path.write_text(bundled_path.read_text(encoding="utf-8"), encoding="utf-8")
+        return external_path
+
+    return bundled_path
+
+
+DEFAULT_DICT_PATH = _default_dict_path()
 
 
 @dataclass
