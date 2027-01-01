@@ -19,6 +19,13 @@
 
 ## 설치 및 실행
 
+### Windows에서 간단히 실행하기
+
+Windows 사용자는 터미널 명령어 없이 **`실행.bat` 파일을 더블클릭**하면 됩니다.
+Python 설치 여부 확인, 필요한 패키지 설치, 프로그램 실행까지 자동으로 진행됩니다.
+(Python이 설치되어 있지 않다면 [python.org](https://www.python.org)에서 먼저 설치해주세요.
+설치 시 "Add python.exe to PATH"에 꼭 체크해야 합니다.)
+
 ### 1) 시스템 요구사항 (OCR용 Tesseract)
 
 이미지 업로드 기능을 사용하려면 시스템에 Tesseract OCR(한국어 언어팩 포함)이
