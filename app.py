@@ -31,6 +31,7 @@ RISK_EMOJI = {"상": "🔴 상", "중": "🟠 중", "하": "🟡 하"}
 def _init_state():
     st.session_state.setdefault("ocr_text", "")
     st.session_state.setdefault("uploaded_texts", {})
+    st.session_state.setdefault("rules_editor_version", 0)
 
 
 def analyze_tab():
@@ -145,6 +146,12 @@ def dictionary_tab():
         ]
     )
 
+    st.caption(
+        "행 추가: 표 맨 아래 빈 줄에 입력하거나 '+' 클릭 · "
+        "행 삭제: 삭제할 행 왼쪽 체크박스 선택 후 키보드 Delete 키 또는 표 오른쪽 위 휴지통 아이콘 클릭"
+    )
+
+    editor_key = f"rules_editor_{st.session_state['rules_editor_version']}"
     edited_df = st.data_editor(
         df,
         num_rows="dynamic",
@@ -152,7 +159,7 @@ def dictionary_tab():
         column_config={
             "risk_level": st.column_config.SelectboxColumn(options=["상", "중", "하"]),
         },
-        key="rules_editor",
+        key=editor_key,
     )
 
     col1, col2 = st.columns([1, 5])
@@ -177,6 +184,7 @@ def dictionary_tab():
                     )
                 )
             save_rules(new_rules)
+            st.session_state["rules_editor_version"] += 1
             st.success("사전을 저장했습니다.")
             st.rerun()
 
